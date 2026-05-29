@@ -1,103 +1,178 @@
+import "@/app/globals.css";
+import React from "react";
 import Image from "next/image";
 
 export default function Home() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm/6 text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-[family-name:var(--font-geist-mono)] font-semibold">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <main className="min-h-screen bg-gradient-to-br from-purple-100 via-blue-100 to-sky-100 text-gray-800 font-sans max-w-5xl mx-auto px-6 pt-10">
+      <header className="text-center mb-16">
+        <h1 className="text-5xl font-extrabold text-indigo-800 mb-2">
+          JIEUN IN
+        </h1>
+        <p className="text-xl text-gray-600 mb-6">BackeEnd Developer</p>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+        <nav className="flex flex-wrap justify-center gap-4 text-base font-medium text-indigo-700">
+          {["About", "Experience", "Projects", "Skills", "Contact"].map(
+            (item) => (
+              <a
+                key={item}
+                href={`#${item.toLowerCase()}`}
+                className="hover:text-indigo-900 transition"
+              >
+                {item}
+              </a>
+            )
+          )}
+        </nav>
+      </header>
+
+      {/* About */}
+      <section
+        id="about"
+        className="mb-24 flex flex-col md:flex-row items-center gap-10"
+      >
+        <div className="w-full md:w-1/3 flex justify-center">
+          <Image
+            src="/profile.jpg"
+            alt="인지은 프로필"
+            width={220}
+            height={220}
+            className="rounded-xl shadow-lg border-2 border-indigo-200"
+          />
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+        <div className="w-full md:w-2/3">
+          <h2 className="section-title">About</h2>
+          <p className="leading-relaxed text-gray-700">
+            Java, Spring Boot, JPA 기반 RESTful 백엔드 시스템을 구축하며,
+            <br />
+            QueryDSL로 효율적인 쿼리를 작성하고, AWS + Docker 환경에서 배포
+            경험이 있습니다.
+          </p>
+          <div className="mt-4 text-sm space-y-1">
+            <p>
+              <strong className="text-green-700">City:</strong> Seoul, South
+              Korea
+            </p>
+            <p>
+              <strong className="text-green-700">Email:</strong>{" "}
+              jieun241215@gmail.com
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Experience */}
+      <section id="experience" className="mb-24">
+        <h2 className="section-title">Experience</h2>
+        <ul className="space-y-4">
+          <li className="bg-white rounded-md p-5 shadow-md border-l-4 border-indigo-300">
+            <p className="font-bold">
+              블루월넛 HMG-PAY(PSP 플랫폼) 유지보수 및 신규 기능 개발
+            </p>
+            <p className="text-sm text-gray-600">2025/03 ~ 현재 </p>
+          </li>
+          <li className="bg-white rounded-md p-5 shadow-md border-l-4 border-indigo-300">
+            <p className="font-bold">
+              기아EW보증연장시스템 유지보수 및 신규 기능 개발
+            </p>
+            <p className="text-sm text-gray-600">2024/08 ~ 2025/02</p>
+          </li>
+          <li className="bg-white rounded-md p-5 shadow-md border-l-4 border-indigo-300">
+            <p className="font-bold">롯데이노베이트 ITSM 프로젝트</p>
+            <p className="text-sm text-gray-600">2024/02 ~ 2024/06</p>
+          </li>
+          <li className="bg-white rounded-md p-5 shadow-md border-l-4 border-indigo-300">
+            <p className="font-bold">에버랜드 통합 멤버십 시스템</p>
+            <p className="text-sm text-gray-600">2023/02 ~ 2023/12</p>
+          </li>
+          <li className="bg-white rounded-md p-5 shadow-md border-l-4 border-indigo-300">
+            <p className="font-bold">우체국 차세대 종합금융시스템</p>
+            <p className="text-sm text-gray-600">2022/02 ~ 2022/12</p>
+          </li>
+          <li className="bg-white rounded-md p-5 shadow-md border-l-4 border-indigo-300">
+            <p className="font-bold">
+              노버스메이 근무관리 플랫폼 타임키퍼 개발
+            </p>
+            <p className="text-sm text-gray-600">2021/01 ~ 2021/11</p>
+          </li>
+        </ul>
+      </section>
+
+      {/* Projects */}
+      <section id="projects" className="mb-24">
+        <h2 className="section-title">Projects</h2>
+        <div className="grid md:grid-cols-2 gap-6">
+          <div className="project-card border-blue-300 text-blue-800">
+            <h3 className="text-lg font-bold">SurveyMate</h3>
+            <p className="text-sm text-gray-600">
+              설문 생성/응답 백엔드, JWT 인증, MariaDB + JPA
+            </p>
+          </div>
+          <div className="project-card border-pink-300 text-pink-800">
+            <h3 className="text-lg font-bold">ArLit</h3>
+            <p className="text-sm text-gray-600">
+              창작물 검색 플랫폼, Next.js + Spring Boot 기반
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Skills */}
+      <section id="skills" className="mb-24">
+        <h2 className="section-title">Skills</h2>
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 text-sm">
+          {[
+            "Java / Spring Boot",
+            "JPA / QueryDSL",
+            "MariaDB / PostgreSQL",
+            "JWT / REST API",
+            "AWS / Docker",
+            "GitHub / GitLab",
+          ].map((skill) => (
+            <div
+              key={skill}
+              className="bg-indigo-100 px-3 py-2 rounded shadow text-center"
+            >
+              {skill}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section id="contact" className="mb-20">
+        <h2 className="section-title">Contact</h2>
+        <ul className="text-sm space-y-2">
+          <li>
+            Email: <span className="text-gray-700">your.email@example.com</span>
+          </li>
+          <li>
+            GitHub:{" "}
+            <a
+              href="https://github.com/yourname"
+              target="_blank"
+              className="text-indigo-600 underline"
+            >
+              github.com/yourname
+            </a>
+          </li>
+          <li>
+            Blog:{" "}
+            <a
+              href="https://yourblog.com"
+              target="_blank"
+              className="text-indigo-600 underline"
+            >
+              yourblog.com
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      {/* Footer */}
+      <footer className="text-xs text-center text-gray-500 border-t pt-6 pb-10">
+        &copy; {new Date().getFullYear()} Jieun In. All rights reserved.
       </footer>
-    </div>
+    </main>
   );
 }
